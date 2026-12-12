@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+# For run_evaluation.py only (downloads amazon/chronos-3-tiny + text encoder):
+# chronos-forecasting>=3.0

@@ -1,0 +1,43 @@
+{
+  "model": "amazon/chronos-3-tiny",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "part_a_weekly_zero_shot": {
+    "series": 300,
+    "context_weeks": 143,
+    "horizon_weeks": 13,
+    "chronos_wape": 0.34417379246591173,
+    "chronos_mae": 19.092820512820513,
+    "seasonal_naive_wape": 0.530871273399584,
+    "seasonal_naive_mae": 29.44974358974359,
+    "predict_seconds": 21.729843139648438
+  },
+  "part_b_daily_text_steering": {
+    "series": 60,
+    "context_days": 365,
+    "horizon_days": 14,
+    "window": "2015-11-20..2015-12-03 (contains Thanksgiving 2015-11-26)",
+    "wape_without_text": 0.3370711195075873,
+    "mae_without_text": 13.16904761904762,
+    "wape_with_text": 0.3789993296361753,
+    "mae_with_text": 14.807142857142857,
+    "predict_seconds_both": 480.2011752128601
+  },
+  "part_b_spike_variant": {
+    "variant": "spike-type statement (sensitivity check vs primary level_shift statement)",
+    "wape_with_spike_text": 0.3442927661649095,
+    "mae_with_spike_text": 13.451190476190476,
+    "predict_seconds": 59.902944564819336
+  },
+  "fallback_not_chronos": {
+    "note": "Classical fallback from run_fallback.py (NOT Chronos-3), same windows, kept for comparison.",
+    "part_a_weekly": {
+      "seasonal_naive_wape": 0.530871273399584,
+      "seasonal_profile_wape": 0.5898447269161534
+    },
+    "part_b_daily": {
+      "wape_without_note": 0.3757693948442928,
+      "wape_with_note": 0.40018709244926565
+    }
+  }
+}
